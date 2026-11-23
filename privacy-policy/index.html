@@ -78,7 +78,7 @@
         }
         .header-cta:hover { border-color: var(--c-black); background: var(--c-black); color: #fff; }
 
-/* --- UNIFIED SITE FOOTER --- */
+        /* --- UNIFIED SITE FOOTER --- */
         .site-footer {
             padding-top: 80px;
             padding-bottom: 60px;
@@ -256,7 +256,7 @@
 
     <main class="legal-wrapper">
         <h1 class="legal-title">Privacy Policy</h1>
-        <div class="legal-date">Last updated: March 2026</div>
+        <div class="legal-date">Last updated: November 2026</div>
 
         <div class="legal-content">
             <p>This Privacy Policy explains how Françoise (“we”, “us”, “our”) collects, uses, and protects information when you use our products, websites, and services (collectively, the “Service”).</p>
@@ -294,11 +294,21 @@
             </ul>
             <p>We do not intentionally require or collect your own customers’ personal data as part of design checks. If such data appears inside mockups (for example, names or email addresses in UI screenshots), it is processed only as part of the visual content necessary to perform the requested analysis.</p>
 
+            <h3>2.4. Setup, configuration, and inquiry forms</h3>
+            <p>When you voluntarily submit a request through our website forms (such as an MCP setup request or a contact form), we process:</p>
+            <ul>
+                <li><strong>Contact details:</strong> any contact information you choose to provide (such as an email address, Telegram handle, Slack or Discord username, or phone number).</li>
+                <li><strong>Public technical resources:</strong> publicly accessible URLs required to fulfill your setup request (such as public Git repository links and public Storybook URLs).</li>
+                <li><strong>Inquiry notes:</strong> any optional context or technical details you include in the form.</li>
+            </ul>
+            <p>We do not store these form submissions in our product databases. Submissions are routed through our backend directly to our internal team notification channel (Telegram) solely to review your request, perform the requested configuration, and contact you back. We do not use these contact details for marketing or mailing lists.</p>
+
             <h2>3. How we use information</h2>
             <p>We use the information we collect to:</p>
             <ul>
                 <li>Provide, operate, and maintain the Service</li>
                 <li>Configure the tool to your design system and run design checks</li>
+                <li>Process and respond to voluntary setup, configuration, and support requests (including custom MCP server setup)</li>
                 <li>Maintain and improve product performance, reliability, and user experience</li>
                 <li>Communicate with you about the Service, including updates and support</li>
                 <li>Monitor, prevent, and address security issues, fraud, and abuse</li>
@@ -349,6 +359,7 @@
             <ul>
                 <li><strong>Microsoft Azure (United States):</strong> cloud hosting, databases, and related infrastructure services for our backend.</li>
                 <li><strong>Google (United States):</strong> Google Gemini APIs used for certain AI processing tasks during Technical Validation and Business Proof phases.</li>
+                <li><strong>Telegram:</strong> internal notification and messaging channel used to receive and respond to voluntary website setup and contact form inquiries.</li>
             </ul>
             <p>We maintain an up-to-date list of subprocessors on a dedicated page on our website.</p>
 
@@ -367,7 +378,7 @@
             <h2>6. Legal basis for processing (EEA/UK users)</h2>
             <p>Where applicable (for example, under the GDPR or UK GDPR), we process personal data on the following legal bases:</p>
             <ul>
-                <li><strong>Performance of a contract:</strong> to provide and operate the Service you or your organization have requested.</li>
+                <li><strong>Performance of a contract and pre-contractual steps:</strong> to provide and operate the Service you or your organization have requested, or to take steps at your request prior to entering into a contract (such as processing setup and configuration inquiries).</li>
                 <li><strong>Legitimate interests:</strong> to secure and improve the Service, prevent abuse, and generate high-level product analytics, provided these interests are not overridden by your rights.</li>
                 <li><strong>Compliance with legal obligations:</strong> to comply with applicable laws and regulations.</li>
             </ul>
@@ -377,6 +388,7 @@
             <p>We retain information only for as long as necessary for the purposes described in this Policy or as required by law.</p>
             <ul>
                 <li><strong>Account data:</strong> retained for as long as your account is active, and for a limited period thereafter if needed for billing, legal, or legitimate business purposes.</li>
+                <li><strong>Setup and inquiry form data:</strong> not stored in our product databases. Transmitted to our internal messaging channel (Telegram) solely to handle your request and deleted once the inquiry is resolved or upon your deletion request.</li>
                 <li><strong>Design system data:</strong> retained for the duration of the contract and deleted upon your written request or within a reasonable period after contract termination, subject to legal retention requirements.</li>
                 <li><strong>Mockups and layout fragments:</strong> processed per check and not retained beyond what is technically required to perform and deliver that check.</li>
                 <li><strong>Anonymized analytics:</strong> retained as long as necessary for internal reporting and product improvement; these datasets do not identify individuals or specific customer organizations.</li>
@@ -422,27 +434,27 @@
         </div>
     </main>
 
-<footer class="site-footer reveal-up">
-            <div class="footer-brand">
-                <a href="/" class="footer-logo">Françoise</a>
-                <span class="footer-copyright">© 2026 Françoise Design Inc. All rights reserved.</span>
-            </div>
+    <footer class="site-footer reveal-up">
+        <div class="footer-brand">
+            <a href="/" class="footer-logo">Françoise</a>
+            <span class="footer-copyright">© 2026 Françoise Design Inc. All rights reserved.</span>
+        </div>
 
-            <div class="footer-nav">
-                <div class="footer-col">
-                    <span class="footer-col-title">Legal & Security</span>
-                    <a href="/terms">Terms of Service</a>
-                    <a href="/privacy-policy">Privacy Policy</a>
-                    <a href="/security">Security Overview</a>
-                    <a href="/subprocessors">Subprocessors</a>
-                </div>
-                <div class="footer-col">
-                    <span class="footer-col-title">Contact</span>
-                    <a href="mailto:ceo@francoise.design">ceo@francoise.design</a>
-                    <a href="https://wa.me/79035176391">WhatsApp</a>
-                </div>
+        <div class="footer-nav">
+            <div class="footer-col">
+                <span class="footer-col-title">Legal & Security</span>
+                <a href="/terms">Terms of Service</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/security">Security Overview</a>
+                <a href="/subprocessors">Subprocessors</a>
             </div>
-        </footer>
+            <div class="footer-col">
+                <span class="footer-col-title">Contact</span>
+                <a href="mailto:ceo@francoise.design">ceo@francoise.design</a>
+                <a href="https://wa.me/79035176391">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
 </div>
 
 </body>

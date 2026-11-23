@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Françoise MCP | Setup</title>
+    <meta name="description" content="Submit your public Git and Storybook URLs to receive a calibrated Françoise MCP configuration and setup guide by email.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --ink: #0F0F0E;
+            --text: #292825;
+            --muted: #6B6860;
+            --inactive: #9E9B93;
+            --rule: #E6E6E1;
+            --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            font-size: 17px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { color: inherit; }
+
+        /* Header */
+        header {
+            padding: 28px 0;
+        }
+
+        .header-row {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: -0.038em;
+            text-decoration: none;
+        }
+
+        .header-back {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 14px;
+            transition: color 0.15s ease;
+        }
+
+        .header-back:hover {
+            color: var(--ink);
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 32px 72px;
+        }
+
+        .form-card {
+            max-width: 540px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: clamp(34px, 4.5vw, 48px);
+            line-height: 1.03;
+            font-weight: 600;
+            letter-spacing: -0.038em;
+            margin-bottom: 14px;
+        }
+
+        .sub {
+            font-size: 16.5px;
+            line-height: 1.52;
+            color: var(--text);
+            margin-bottom: 26px;
+        }
+
+        .inline-link {
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: #B8B5AC;
+            transition: text-decoration-color 0.15s ease;
+        }
+
+        .inline-link:hover {
+            text-decoration-color: var(--ink);
+        }
+
+        /* Access Requirements Callout (#9746FF accent) */
+        .public-alert {
+            background: #F8F4FF;
+            border: 1px solid #E4D0FF;
+            border-left: 3px solid #9746FF;
+            padding: 15px 18px;
+            margin-bottom: 26px;
+        }
+
+        .public-alert-title {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #7E2CE8;
+            margin-bottom: 4px;
+        }
+
+        .public-alert-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--ink);
+        }
+
+        .public-alert-text .inline-link {
+            text-decoration-color: #C49BFF;
+        }
+
+        .public-alert-text .inline-link:hover {
+            text-decoration-color: #9746FF;
+        }
+
+        /* Form */
+        .auth-form {
+            border: 1px solid var(--rule);
+            border-top: 2px solid var(--ink);
+            padding: 32px;
+            background: var(--bg);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .field-label .req {
+            color: var(--muted);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--rule);
+            background: var(--bg);
+            font-family: var(--sans);
+            font-size: 15px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .input-field::placeholder {
+            color: var(--inactive);
+        }
+
+        .input-field:focus {
+            border-color: var(--ink);
+        }
+
+        .field-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .checkbox-group {
+            margin: 20px 0 24px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 22px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            border: 1.5px solid var(--ink);
+            cursor: pointer;
+            background: var(--ink);
+            color: var(--bg);
+            font-family: var(--sans);
+            text-align: center;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            opacity: 0.85;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Status Messages */
+        .status-box {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 16px;
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .status-box.success {
+            display: block;
+            background: #F4FBF6;
+            border: 1px solid #0A6B2D;
+            color: #0A6B2D;
+        }
+
+        .status-box.error {
+            display: block;
+            background: #FEF6F6;
+            border: 1px solid #B91C1C;
+            color: #B91C1C;
+        }
+
+        /* Footer */
+        footer {
+            padding: 28px 0 48px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .footer-row {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        @media (max-width: 860px) {
+            .header-row,
+            .footer-row {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+            main {
+                padding: 28px 22px 56px;
+            }
+            .auth-form {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-row">
+        <a href="../" class="logo">Françoise</a>
+        <a href="../" class="header-back">← Back</a>
+    </div>
+</header>
+
+<main>
+    <div class="form-card">
+        <h1>Get your MCP config</h1>
+        <p class="sub">
+            Send your repository and Storybook links. You will receive an immediate email confirmation, followed by your calibrated MCP configuration and setup guide within 24 hours.
+        </p>
+
+        <div class="public-alert" role="note">
+            <div class="public-alert-title">Both URLs must be accessible without login.</div>
+            <div class="public-alert-text">
+                Private repo or internal Storybook? Email <a href="mailto:contact@francoise.design" class="inline-link">contact@francoise.design</a> from your work email for SSH, token/JWT, or VPC setup.
+            </div>
+        </div>
+
+        <form id="mcpForm" class="auth-form" onsubmit="handleMcpSubmit(event)">
+            <div class="form-group">
+                <label class="field-label" for="gitUrl">
+                    Git Repository URL <span class="req">*</span>
+                </label>
+                <input
+                    class="input-field"
+                    type="url"
+                    id="gitUrl"
+                    name="git_url"
+                    placeholder="https://github.com/org/design-system"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="storybookUrl">
+                    Storybook URL <span class="req">*</span>
+                </label>
+                <input
+                    class="input-field"
+                    type="url"
+                    id="storybookUrl"
+                    name="storybook_url"
+                    placeholder="https://main--64a1b2c3.chromatic.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="contactEmail">
+                    Email <span class="req">*</span>
+                </label>
+                <input
+                    class="input-field"
+                    type="email"
+                    id="contactEmail"
+                    name="contact"
+                    placeholder="you@company.com"
+                    required
+                >
+                <div class="field-hint">We will send an automatic receipt now, then your MCP config and IDE setup instructions to this address.</div>
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="../privacy-policy" target="_blank" class="inline-link">Privacy Policy</a>.</span>
+                </label>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn">Send links &amp; get config</button>
+
+            <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-row">
+        © 2026 Françoise Design, Inc.
+    </div>
+</footer>
+
+<script>
+    const API_ENDPOINT = "https://francoise-api-v1.azurewebsites.net/api/submit-mcp-request";
+
+    async function handleMcpSubmit(event) {
+        event.preventDefault();
+
+        const form = document.getElementById('mcpForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const statusBox = document.getElementById('statusBox');
+        const email = document.getElementById('contactEmail').value.trim();
+
+        statusBox.className = 'status-box';
+        statusBox.textContent = '';
+
+        const formData = new FormData(form);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+            const response = await fetch(API_ENDPOINT, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`Status ${response.status}`);
+            }
+
+            statusBox.className = 'status-box success';
+            statusBox.textContent = `Request received. Confirmation sent to ${email}. We will email your MCP config and setup guide within 24 hours.`;
+            form.reset();
+        } catch (error) {
+            statusBox.className = 'status-box error';
+            statusBox.textContent = 'Submission failed. Please verify both URLs and try again, or email contact@francoise.design.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send links & get config';
+        }
+    }
+</script>
+
+</body>
+</html>

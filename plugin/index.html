@@ -1,118 +1,666 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Download Archive — Françoise Check</title>
-<style>
-  /* Base styles matching the main landing page */
-  :root{ --ink:#111; --mut:#888; --line:#ccc; --bg:#fff; --note:#aaa; --bg-alt:#f9f9fa; }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{-webkit-text-size-adjust:100%; scroll-behavior: smooth;}
-  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.4; overflow-x: hidden;}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Françoise Check for Figma | Pricing</title>
+    <meta name="description" content="Plans and billing for the Françoise Check Figma plugin.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --ink: #0F0F0E;
+            --text: #292825;
+            --muted: #6B6860;
+            --inactive: #9E9B93;
+            --rule: #E6E6E1;
+            --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
 
-  /* Layout & Typography */
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
-  section{padding:80px 0;}
-  .eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:20px;}
-  .h1{font-size:56px;line-height:1.04;font-weight:normal;letter-spacing:-.02em;}
-  .sub{font-size:21px;line-height:1.45;color:#333;margin-top:20px;max-width:680px;}
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
-  /* Header */
-  header { padding: 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); max-width: 960px; margin: 0 auto; background: var(--bg); }
-  .header-logo { font-weight: bold; font-size: 22px; text-decoration: none; color: var(--ink); letter-spacing: -0.02em; transition: opacity 0.2s;}
-  .header-logo:hover { opacity: 0.7; }
-  .back-link { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--mut); text-decoration: none; transition: color 0.2s; }
-  .back-link:hover { color: var(--ink); }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            font-size: 17px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-  /* Buttons */
-  .cta{display:inline-block;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);padding:14px 26px;font-family:ui-monospace,Menlo,monospace;font-size:15px;cursor:pointer; transition: all 0.3s ease; text-decoration: none;}
-  .cta:hover{transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); background:var(--ink); color:var(--bg);}
+        a { color: inherit; }
 
-  /* Bento Card & Download Box */
-  .bento-card { border: 1px solid var(--line); padding: 48px; background: var(--bg); display: flex; flex-direction: column; border-radius: 12px; transition: transform 0.3s ease, box-shadow 0.3s ease; margin-top: 48px;}
-  .bento-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.04); }
-  .version-tag { display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink);padding:4px 8px;margin-bottom:16px;}
-  
-  .dl-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid var(--line); padding-bottom: 40px; margin-bottom: 40px;}
-  .dl-info h3 { font-size: 28px; font-weight: bold; margin-bottom: 8px; letter-spacing: -0.01em;}
-  .dl-info p { color: #444; font-size: 16px; font-family: ui-monospace, Menlo, monospace;}
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
 
-  /* Instructions */
-  .instructions h4 { font-size: 20px; margin-bottom: 20px; font-weight: normal; border-bottom: 1px solid var(--line); padding-bottom: 12px;}
-  .instructions ol { margin-left: 20px; color: #333; font-size: 16px; line-height: 1.8;}
-  .instructions li { margin-bottom: 12px; padding-left: 8px;}
-  .instructions code { background: var(--bg-alt); padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 13px;}
+        /* Header */
+        header {
+            padding: 28px 0;
+        }
 
-  /* Contact Block */
-  .contact-block { margin-top: 64px; padding: 48px; background: var(--bg-alt); border-radius: 12px; border: 1px solid var(--line); text-align: center;}
-  .contact-block h3 { font-size: 24px; margin-bottom: 16px; font-weight: normal;}
-  .contact-block p { color: #444; font-size: 18px; margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.5;}
-  .contact-block a { color: var(--ink); font-weight: bold; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; font-size: 18px; transition: opacity 0.2s;}
-  .contact-block a:hover { opacity: 0.6;}
+        .header-row {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
 
-  /* Footer */
-  footer { border-top: 1px solid var(--line); padding: 40px 24px; text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--mut); margin-top: 20px;}
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: -0.038em;
+            text-decoration: none;
+        }
 
-  @media(max-width:760px){
-    .h1{font-size:38px;} .sub{font-size:18px;}
-    .bento-card { padding: 32px 24px; }
-    .dl-row { flex-direction: column; align-items: flex-start; }
-    .contact-block { padding: 32px 24px; }
-  }
-</style>
+        .header-back {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 14px;
+            transition: color 0.15s ease;
+        }
+
+        .header-back:hover {
+            color: var(--ink);
+        }
+
+        /* Main */
+        main {
+            flex: 1;
+            padding: 48px 0 76px;
+        }
+
+        .product-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 4.8vw, 54px);
+            line-height: 1.02;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            max-width: 720px;
+        }
+
+        .sub {
+            margin-top: 16px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--text);
+            max-width: 600px;
+        }
+
+        /* Buttons & Links */
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            text-decoration: none;
+            border: 1.5px solid var(--ink);
+            cursor: pointer;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            text-align: center;
+            transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-solid {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        .btn-solid:hover {
+            opacity: 0.85;
+        }
+
+        .btn-ghost:hover {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        .inline-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: #B8B5AC;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--sans);
+            padding: 0;
+            transition: text-decoration-color 0.15s ease;
+        }
+
+        .inline-link:hover {
+            text-decoration-color: var(--ink);
+        }
+
+        /* Plans Grid */
+        .pricing-columns {
+            margin-top: 52px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 44px;
+        }
+
+        .plan-box {
+            border-top: 2px solid var(--ink);
+            padding-top: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .plan-name {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .plan-cost {
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            margin: 8px 0 18px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .plan-cost span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--muted);
+            letter-spacing: 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            font-size: 14.5px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .plan-features li::before {
+            content: "· ";
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .billing-portal-note {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--rule);
+            font-size: 14px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 28px 0 48px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--muted);
+        }
+
+        .footer-links a:hover {
+            color: var(--ink);
+        }
+
+        /* Organization Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 14, 0.45);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg);
+            border: 1.5px solid var(--ink);
+            max-width: 520px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 24px;
+            color: var(--muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--ink);
+        }
+
+        .modal-box h3 {
+            font-size: 22px;
+            letter-spacing: -0.025em;
+        }
+
+        .modal-sub {
+            margin: 8px 0 22px;
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--rule);
+            background: var(--bg);
+            font-family: var(--sans);
+            font-size: 15px;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--ink);
+        }
+
+        .field-hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .billing-toggle {
+            display: flex;
+            border: 1px solid var(--ink);
+            margin-bottom: 20px;
+        }
+
+        .billing-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 13px;
+            cursor: pointer;
+            background: var(--bg);
+            color: var(--muted);
+            user-select: none;
+            border: none;
+            font-family: var(--sans);
+        }
+
+        .billing-tab.active {
+            background: var(--ink);
+            color: var(--bg);
+            font-weight: 500;
+        }
+
+        .calc-breakdown {
+            border-top: 1px solid var(--ink);
+            border-bottom: 1px solid var(--rule);
+            padding: 16px 0;
+            margin: 20px 0;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .calc-row.discount {
+            color: #0A6B2D;
+            font-weight: 600;
+        }
+
+        .calc-row.total {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--rule);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0;
+        }
+
+        .checkbox-group {
+            margin: 16px 0 20px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            margin-top: 2px;
+            accent-color: var(--ink);
+        }
+
+        .checkbox-group a {
+            color: var(--ink);
+            text-decoration: underline;
+        }
+
+        .modal-status {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.45;
+            border: 1px solid #0A6B2D;
+            background: #F4FBF6;
+            color: #0A6B2D;
+        }
+
+        @media (max-width: 860px) {
+            .wrap,
+            .header-row {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+            .pricing-columns {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .modal-box {
+                padding: 28px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <a href="/" class="header-logo">Françoise</a>
-  <a href="/" class="back-link">&larr; Back to main</a>
-</header>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Plugin Archive</div>
-    <h1 class="h1">Download Françoise Check</h1>
-    <p class="sub">Get the latest standalone archive of the plugin. Ideal for strict enterprise environments or manual offline installation.</p>
-
-    <div class="bento-card">
-      <div class="dl-row">
-        <div class="dl-info">
-          <div class="version-tag">Latest Release</div>
-          <h3>Françoise Check v4.1.14</h3>
-          <p>Updated: July 21, 2026 &nbsp;&bull;&nbsp; 56.8 KB .zip</p>
+    <header>
+        <div class="header-row">
+            <a href="../" class="logo">Françoise</a>
+            <a href="../" class="header-back">← Back</a>
         </div>
-        <div>
-          <a href="https://francoise.design/FrancoisePlugin.zip" class="cta">Download .zip Archive</a>
-        </div>
-      </div>
+    </header>
 
-      <div class="instructions">
-        <h4>How to install manually in Figma</h4>
-        <ol>
-          <li>Download and extract the <b>.zip</b> archive to a permanent folder on your computer.</li>
-          <li>Open the <b>Figma Desktop App</b> (manual installation is not supported in the browser).</li>
-          <li>In the menu, go to <b>Plugins</b> &gt; <b>Development</b> &gt; <b>Import plugin from manifest...</b></li>
-          <li>Select the <code>manifest.json</code> file located inside your extracted folder.</li>
-          <li>Françoise Check will now be available in your development plugins list, ready to run locally.</li>
-        </ol>
-      </div>
+    <main>
+        <div class="wrap">
+            <div class="product-label">Françoise Check for Figma</div>
+            <h1>Plugin pricing</h1>
+            <p class="sub">
+                Start directly inside Figma with no web signup. Upgrade when you need high-volume layout checks, one-click auto-fix, or team governance.
+            </p>
+
+            <div class="pricing-columns">
+                <div class="plan-box">
+                    <div>
+                        <div class="plan-name">Free</div>
+                        <div class="plan-cost">$0 <span>trial included</span></div>
+                        <ul class="plan-features">
+                            <li>Full component, token &amp; WCAG 2.2 audit</li>
+                            <li>Works with public &amp; private UI kits</li>
+                            <li>Runs directly in Figma with no web signup</li>
+                        </ul>
+                    </div>
+                    <a data-link="figmaPlugin" href="https://www.figma.com/community/plugin/1617922498584623166/francoise-check" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Open in Figma</a>
+                </div>
+
+                <div class="plan-box">
+                    <div>
+                        <div class="plan-name">Pro</div>
+                        <div class="plan-cost">$29 <span>/ month</span></div>
+                        <ul class="plan-features">
+                            <li>5,000 full layout checks / month</li>
+                            <li>One-click component &amp; token auto-fix</li>
+                            <li>Cross-kit screen migration</li>
+                            <li>Price lock on annual billing</li>
+                        </ul>
+                    </div>
+                    <a data-link="proCheckout" href="https://francoise-design.lemonsqueezy.com/checkout/buy/c5b7818d-1318-4a0a-be1a-ee2890e8d1e0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Get Pro</a>
+                </div>
+
+                <div class="plan-box">
+                    <div>
+                        <div class="plan-name">Organization</div>
+                        <div class="plan-cost">$49 <span>/ user / mo ($500/yr)</span></div>
+                        <ul class="plan-features">
+                            <li>Everything in Pro for design teams</li>
+                            <li>Single Sign-On (SSO) &amp; role access</li>
+                            <li>Shared custom design rules &amp; analytics</li>
+                            <li>Signed DPA &amp; EU Azure hosting</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-solid" type="button" onclick="openModal('orgModal')">Get Organization</button>
+                </div>
+            </div>
+
+            <div class="billing-portal-note">
+                <span>Already subscribed? <a data-link="billingPortal" href="https://francoise-design.lemonsqueezy.com/billing" target="_blank" rel="noopener noreferrer" class="inline-link">Manage subscription →</a></span>
+                <span>Looking for coding agents? <a href="../mcp/" class="inline-link">Set up Françoise MCP →</a></span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-row">
+                <div>© 2026 Françoise Design, Inc.</div>
+                <div class="footer-links">
+                    <a href="../">Overview</a>
+                    <a href="../mcp/">MCP Setup</a>
+                    <a href="../privacy-policy">Privacy Policy</a>
+                    <a href="../terms">Terms of Service</a>
+                    <a href="mailto:contact@francoise.design">contact@francoise.design</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ORGANIZATION PLAN MODAL -->
+    <div id="orgModal" class="modal-overlay" onclick="handleBackdropClick(event, 'orgModal')">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="orgModalTitle">
+            <button class="modal-close" type="button" onclick="closeModal('orgModal')" aria-label="Close">×</button>
+            <h3 id="orgModalTitle">Françoise Check · Organization</h3>
+            <p class="modal-sub">Configure editor seats with SSO, shared custom rules, and EU Azure DPA coverage.</p>
+
+            <div class="billing-toggle" role="tablist">
+                <button type="button" class="billing-tab active" id="tabAnnual" onclick="setBillingCycle('annual')">Annual ($500/seat/yr)</button>
+                <button type="button" class="billing-tab" id="tabMonthly" onclick="setBillingCycle('monthly')">Monthly ($49/seat/mo)</button>
+            </div>
+
+            <form id="orgForm" onsubmit="handleOrgSubmit(event)">
+                <div class="form-group">
+                    <label class="field-label" for="orgEmail">Work Email</label>
+                    <input class="input-field" type="email" id="orgEmail" name="email" placeholder="you@company.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="field-label" for="orgCompany">Company Name</label>
+                    <input class="input-field" type="text" id="orgCompany" name="company" placeholder="Acme Corp" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="field-label" for="orgSeats">Editor Seats</label>
+                    <input class="input-field" type="number" id="orgSeats" name="seats" min="2" max="500" value="5" oninput="updateOrgCalc()" required>
+                    <div class="field-hint">Minimum 2 seats. Viewer seats in Figma are always free.</div>
+                </div>
+
+                <div class="calc-breakdown">
+                    <div class="calc-row">
+                        <span id="calcBaseLabel">5 seats × $588/yr</span>
+                        <span id="calcBaseAmount">$2,940</span>
+                    </div>
+                    <div class="calc-row discount" id="calcDiscountRow">
+                        <span>Annual billing savings ($88/seat)</span>
+                        <span id="calcDiscountAmount">−$440</span>
+                    </div>
+                    <div class="calc-row total">
+                        <span id="calcTotalLabel">Total billed annually</span>
+                        <span id="calcTotalAmount">$2,500</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" required>
+                        <span>I agree to the <a href="../terms" target="_blank">Terms of Service</a> and <a href="../privacy-policy" target="_blank">Privacy Policy</a>.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-solid" style="width: 100%;">Request Organization Setup</button>
+                <div id="orgStatus" class="modal-status"></div>
+            </form>
+        </div>
     </div>
 
-    <div class="contact-block">
-      <h3>Need help or found a bug?</h3>
-      <p>If you run into issues with the manual installation, have questions about updates, or want to share feedback, we're here to help.</p>
-      <a href="mailto:contact@francoise.design">contact@francoise.design</a>
-    </div>
+    <script>
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('active');
+        }
 
-  </div>
-</section>
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('active');
+        }
 
-<footer>
-  <div class="wrap">
-    © 2026 Françoise Design, Inc.
-  </div>
-</footer>
+        function handleBackdropClick(event, id) {
+            if (event.target.id === id) closeModal(id);
+        }
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+            }
+        });
+
+        let orgBillingCycle = 'annual';
+
+        function setBillingCycle(cycle) {
+            orgBillingCycle = cycle;
+            document.getElementById('tabAnnual').classList.toggle('active', cycle === 'annual');
+            document.getElementById('tabMonthly').classList.toggle('active', cycle === 'monthly');
+            updateOrgCalc();
+        }
+
+        function updateOrgCalc() {
+            const seats = Math.max(2, parseInt(document.getElementById('orgSeats').value || '2', 10));
+            const baseLabel = document.getElementById('calcBaseLabel');
+            const baseAmount = document.getElementById('calcBaseAmount');
+            const discountRow = document.getElementById('calcDiscountRow');
+            const discountAmount = document.getElementById('calcDiscountAmount');
+            const totalLabel = document.getElementById('calcTotalLabel');
+            const totalAmount = document.getElementById('calcTotalAmount');
+
+            if (orgBillingCycle === 'annual') {
+                const fullAnnual = seats * 49 * 12;
+                const discountedAnnual = seats * 500;
+                baseLabel.textContent = `${seats} seats × $588/yr`;
+                baseAmount.textContent = `$${fullAnnual.toLocaleString('en-US')}`;
+                discountRow.style.display = 'flex';
+                discountAmount.textContent = `−$${(fullAnnual - discountedAnnual).toLocaleString('en-US')}`;
+                totalLabel.textContent = 'Total billed annually';
+                totalAmount.textContent = `$${discountedAnnual.toLocaleString('en-US')}`;
+            } else {
+                const monthlyTotal = seats * 49;
+                baseLabel.textContent = `${seats} seats × $49/mo`;
+                baseAmount.textContent = `$${monthlyTotal.toLocaleString('en-US')}`;
+                discountRow.style.display = 'none';
+                totalLabel.textContent = 'Total billed monthly';
+                totalAmount.textContent = `$${monthlyTotal.toLocaleString('en-US')}`;
+            }
+        }
+
+        function handleOrgSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('orgEmail').value.trim();
+            const company = document.getElementById('orgCompany').value.trim();
+            const seats = document.getElementById('orgSeats').value;
+            const status = document.getElementById('orgStatus');
+
+            const subject = encodeURIComponent(`Organization Plan Setup (${company}, ${seats} seats, ${orgBillingCycle})`);
+            const body = encodeURIComponent(`Company: ${company}\nWork Email: ${email}\nEditor Seats: ${seats}\nBilling Cycle: ${orgBillingCycle}\n\nPlease send Organization invoice and SSO/DPA details.`);
+            window.location.href = `mailto:contact@francoise.design?subject=${subject}&body=${body}`;
+
+            status.style.display = 'block';
+            status.textContent = 'Opening email draft to contact@francoise.design.';
+        }
+
+        if (window.location.hash === '#organization') {
+            openModal('orgModal');
+        }
+    </script>
 </body>
 </html>
