@@ -189,6 +189,48 @@
             color: var(--muted);
         }
 
+        /* Use cases */
+        .use-cases {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .use-case-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.018em;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .use-case-desc {
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text);
+            margin-bottom: 10px;
+            max-width: 600px;
+        }
+
+        .prompt-example {
+            background: var(--surface);
+            padding: 12px 15px;
+            font-family: var(--mono);
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: var(--ink);
+            max-width: 660px;
+        }
+
+        .scope-note {
+            margin-top: 24px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--muted);
+            max-width: 600px;
+        }
+
         /* Public MCP table */
         .mcp-table {
             width: 100%;
@@ -665,6 +707,7 @@
         <header>
             <a href="#" class="logo">Françoise</a>
             <nav class="nav">
+                <a href="#use-cases">Use cases</a>
                 <a href="#mcp">Public MCP</a>
                 <a href="#benchmark">Benchmark</a>
                 <a href="#custom">Custom DS</a>
@@ -706,6 +749,38 @@
                         <p class="fact-desc">Agents stop reading component docs and burning context on multi-round self-corrections.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- USE CASES -->
+        <section id="use-cases" class="row">
+            <div class="col-label">
+                Use cases
+            </div>
+            <div>
+                <h2>Where it fits your workflow</h2>
+                <p class="lead">Keep prompting as usual. Françoise MCP enforces strict design-system compliance and saves tokens in the background.</p>
+
+                <div class="use-cases">
+                    <div>
+                        <div class="use-case-title">Build a new screen from a text spec</div>
+                        <p class="use-case-desc">Describe the product flow. Your agent hands the layout intent to Françoise and gets back production React without reading component docs.</p>
+                        <div class="prompt-example">"Build a team permissions page with a role table, search filter, and invite dialog using Françoise."</div>
+                    </div>
+
+                    <div>
+                        <div class="use-case-title">Turn a wireframe or screenshot into DS code</div>
+                        <p class="use-case-desc">Drop a Figma export, Excalidraw sketch, or reference screenshot into the chat. The agent extracts the structure and Françoise maps it to real library components and tokens.</p>
+                        <div class="prompt-example">"Here’s a screenshot of our billing settings screen. Implement it with Fluent 2 components via Françoise."</div>
+                    </div>
+
+                    <div>
+                        <div class="use-case-title">Rebuild a rough prototype cleanly</div>
+                        <p class="use-case-desc">Have an AI-generated draft with hardcoded styles or legacy markup? Point the agent at the file to extract its UX layout and recompile a clean design-system version.</p>
+                        <div class="prompt-example">"Take the layout from DraftCheckout.tsx and rebuild it cleanly with shadcn/ui using Françoise."</div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
