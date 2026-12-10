@@ -3,43 +3,52 @@
 # =================================================
 User-agent: *
 Allow: /
+Allow: /mcp/
+Allow: /demo/
 Allow: /security
 Allow: /terms
 Allow: /privacy-policy
 Allow: /subprocessors
 
-# Block technical and private directories
-Disallow: /cdn-cgi/    # Cloudflare email protection
-Disallow: /investors   # Private investor materials
-Disallow: /*?* # Prevent indexing of URL parameters to avoid duplicates
+# Block technical, legacy, and private directories
+Disallow: /cdn-cgi/
+Disallow: /investors
+Disallow: /long-read
+Disallow: /legacy_v1
+Disallow: /legacy_v2
+Disallow: /legacy_v3
+Disallow: /*?*
 
-# Link to the cleaned sitemap
 Sitemap: https://francoise.design/sitemap.xml
 
 # =================================================
 # AI Crawler Permissions (LLM & AI Search)
 # =================================================
 
-# OpenAI: Powers ChatGPT and specialized GPT models
+# OpenAI (ChatGPT & ChatGPT Search)
 User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
 Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-# Anthropic: Powers Claude (highly popular among designers and devs)
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
 User-agent: Claude-Web
 Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-# Google: Powers Gemini and Vertex AI models
+# Google (Gemini & Vertex AI)
 User-agent: Google-Extended
 Allow: /
 
-# Perplexity: AI-native search engine
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
 
-# Common Crawl: Large-scale dataset used by most Open Source LLMs
+# Common Crawl
 User-agent: CCBot
 Allow: /

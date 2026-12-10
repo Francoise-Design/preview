@@ -3,8 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Françoise | Deterministic UI compiler for coding agents</title>
-    <meta name="description" content="Coding agents output rough UI intent; Françoise MCP compiles it deterministically into exact components, props, and tokens from your design system.">
+    <title>Françoise | Deterministic UI Compiler &amp; LLM-Free MCP Server for Design Systems</title>
+    <meta name="description" content="Françoise is a deterministic, LLM-free UI compiler and MCP server for coding agents (Cursor, Claude Code, Cline) and AI eval environments. 74x lower token cost vs. bare agents (28x vs. Storybook MCP) with 100% design-system and WCAG compliance.">
+    <link rel="canonical" href="https://francoise.design/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://francoise.design/">
+    <meta property="og:site_name" content="Françoise">
+    <meta property="og:title" content="Françoise — Deterministic UI Compiler &amp; LLM-Free MCP Server">
+    <meta property="og:description" content="Compile agent UI intent deterministically into exact design-system components, props, and tokens. 74x lower token cost vs. bare agents, 28x vs. Storybook MCP, zero LLM calls in runtime.">
+    <meta property="og:image" content="https://francoise.design/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Françoise — Deterministic UI Compiler &amp; LLM-Free MCP Server">
+    <meta name="twitter:description" content="74x fewer tokens vs. bare coding agents (28x vs. Storybook MCP). Deterministic UI compilation &amp; verification for enterprise design systems and AI evals.">
+    <meta name="twitter:image" content="https://francoise.design/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://francoise.design/#organization",
+          "name": "Françoise",
+          "alternateName": ["Francoise", "Francoise Design", "Françoise UI Compiler"],
+          "url": "https://francoise.design/",
+          "email": "ceo@francoise.design",
+          "description": "Developer infrastructure company building the Deterministic UI Compiler and LLM-free MCP server for enterprise design systems, AI coding agents, and AI evaluation environments.",
+          "founders": [
+            { "@type": "Person", "name": "Daria Kamyshina", "jobTitle": "CEO" },
+            { "@type": "Person", "name": "Victor Pisarevskii", "jobTitle": "CTO" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://francoise.design/#software",
+          "name": "Françoise Deterministic UI Compiler",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cross-platform",
+          "url": "https://francoise.design/",
+          "creator": { "@id": "https://francoise.design/#organization" },
+          "description": "An LLM-free Model Context Protocol (MCP) server and deterministic UI compiler that maps rough visual intent, Figma canvases, or coding agent drafts strictly into production design-system components with zero drift and 74x token cost reduction.",
+          "featureList": [
+            "Deterministic LLM-free MCP server for Cursor, Claude Code, and Cline",
+            "74x token cost reduction vs. bare coding agents and 28x vs. Storybook MCP",
+            "Noise-tolerant component recognition calibrated across 37 enterprise design systems",
+            "Deterministic UI verifier for AI evals and RL environments (component contracts, design tokens, WCAG/EAA/ADA compliance)",
+            "Automated 20-minute design system onboarding"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://francoise.design/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is Françoise different from Storybook MCP or Figma Dev Mode MCP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Context-injection tools like Storybook MCP trim prompt context (~2.6x–3x savings) while still relying on a probabilistic LLM to write and debug UI code. Françoise removes UI assembly from the LLM entirely, using a deterministic compiler inside its MCP server with zero runtime LLM calls—delivering a 74x cost reduction vs. bare coding agents and 28x vs. Storybook MCP."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can Françoise be used as a deterministic UI verifier for AI benchmarks and RL environments?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Unlike human blind voting or LLM-as-a-judge, Françoise deterministically verifies AI-generated UI and React code against strict design-system grammars, design tokens, and WCAG accessibility rules in milliseconds with zero token cost, catching contract violations that pass TypeScript compilation (tsc)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Françoise use LLMs or store proprietary Figma files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The Françoise MCP runtime uses zero LLMs and processes component trees and visual frames in volatile memory without storing customer mockups or training AI models on client data."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
