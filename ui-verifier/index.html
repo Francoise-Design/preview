@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Françoise | Deterministic UI Verifier for AI Evals &amp; RL Environments</title>
+    <meta name="description" content="LLM-free deterministic UI verifier for AI benchmarks, RL environments, and enterprise design-system evals. Verifies React component contracts, design tokens, and WCAG compliance in milliseconds with zero reward hacking.">
+    <link rel="canonical" href="https://francoise.design/ui-verifier/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://francoise.design/ui-verifier/">
+    <meta property="og:site_name" content="Françoise">
+    <meta property="og:title" content="Deterministic UI Verifier for AI Evals &amp; RL Environments — Françoise">
+    <meta property="og:description" content="Replace subjective human voting and flaky LLM-as-a-judge with millisecond, zero-token verification of enterprise React design-system contracts, tokens, and WCAG compliance.">
+    <meta property="og:image" content="https://francoise.design/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Deterministic UI Verifier for AI Evals &amp; RL Environments — Françoise">
+    <meta name="twitter:description" content="LLM-free deterministic verification of component contracts, design tokens, and WCAG 2.2 compliance for frontier AI evals and RL sandboxes.">
+    <meta name="twitter:image" content="https://francoise.design/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "headline": "Deterministic UI Verifier for AI Evals and RL Environments",
+          "url": "https://francoise.design/ui-verifier/",
+          "description": "How Françoise provides deterministic, LLM-free verification of component contracts, design tokens, and WCAG compliance inside AI evaluation harnesses and RL sandboxes.",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Françoise",
+            "url": "https://francoise.design/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why are human voting and LLM-as-a-judge insufficient for enterprise UI evals?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Blind human voting and LLM-as-a-judge grade surface visual taste on greenfield pages, but miss detached components, invalid prop combinations, broken design tokens, and WCAG accessibility violations that silently pass TypeScript compilation (tsc). They are also expensive, slow, and vulnerable to reward hacking."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the Françoise deterministic UI verifier work inside RL environments?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Françoise parses AI-generated React/HTML UI and rendered visual frames into a canonical Universal Interface Representation (UI IR) and verifies them deterministically against the formal grammar of a target design system in milliseconds with zero runtime LLM calls."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Françoise run inside isolated sandbox containers like Daytona or E2B?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Because the verifier uses zero external LLM calls and processes frames in volatile memory, it integrates cleanly into isolated eval sandboxes and RL harnesses as a deterministic reward or grading step."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --surface: #F5F5F3;
+            --ink: #0F0F0E;
+            --text: #292825;
+            --muted: #6B6860;
+            --rule: #E6E6E1;
+            --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; }
+        .page { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+        header {
+            padding: 28px 0 24px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 24px;
+            border-bottom: 1px solid var(--rule);
+        }
+        .logo { font-size: 20px; font-weight: 600; letter-spacing: -0.035em; text-decoration: none; }
+        .nav { display: flex; align-items: baseline; gap: 24px; font-size: 14px; }
+        .nav a { text-decoration: none; color: var(--muted); }
+        .nav a:hover { color: var(--ink); }
+        .row {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 40px;
+            padding: 52px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+        .col-label { font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 6px; line-height: 1.4; }
+        .col-label .mono-tag { display: block; font-family: var(--mono); font-size: 11px; margin-top: 4px; }
+        h1 { font-size: clamp(32px, 4.4vw, 50px); font-weight: 600; line-height: 1.06; letter-spacing: -0.04em; max-width: 720px; margin-bottom: 18px; }
+        h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
+        h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
+        .lead { font-size: 16px; color: var(--text); max-width: 640px; }
+        p + p { margin-top: 12px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+        .card { background: var(--surface); padding: 20px; }
+        .card p { font-size: 14px; color: var(--text); }
+        table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14px; }
+        th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+        th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+        tr.winner td { background: var(--surface); font-weight: 500; }
+        .mono { font-family: var(--mono); font-size: 13px; }
+        .faq-item { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item p { font-size: 14.5px; color: var(--text); max-width: 680px; }
+        .actions { display: flex; align-items: center; gap: 20px; margin-top: 24px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-block;
+            background: var(--ink);
+            color: var(--bg);
+            text-decoration: none;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .text-link { font-size: 14px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+        footer {
+            padding: 28px 0 44px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+        .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { text-decoration: none; color: var(--muted); }
+        .footer-links a:hover { color: var(--ink); }
+        @media (max-width: 760px) {
+            .row { grid-template-columns: 1fr; gap: 16px; padding: 36px 0; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <a href="/" class="logo">Françoise</a>
+            <nav class="nav">
+                <a href="/">Overview</a>
+                <a href="/demo/">Benchmark</a>
+                <a href="/vs/storybook-mcp/">vs. Storybook MCP</a>
+                <a href="/mcp/">MCP Setup</a>
+            </nav>
+        </header>
+
+        <section class="row">
+            <div class="col-label">
+                AI Evals &amp; RL
+                <span class="mono-tag">0 LLM · ms latency</span>
+            </div>
+            <div>
+                <h1>Deterministic UI Verifier for AI Evals &amp; RL Environments</h1>
+                <p class="lead">Code and terminal benchmarks already have deterministic verifiers. Frontend and UI benchmarks are still stuck on subjective human voting or flaky LLM-as-a-judge. Françoise provides an LLM-free deterministic verifier calibrated across 37 real design systems—catching component contract, design token, and WCAG violations that silently pass <span class="mono">tsc</span>.</p>
+                <div class="actions">
+                    <a href="https://meet.francoise.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Discuss verifier integration</a>
+                    <a href="mailto:ceo@francoise.design" class="text-link">ceo@francoise.design</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="row">
+            <div class="col-label">
+                The Blind Spot
+                <span class="mono-tag">Reward Hacking</span>
+            </div>
+            <div>
+                <h2>What slips past <span class="mono">tsc</span> and blind human voting</h2>
+                <p class="lead">Existing UI benchmarks evaluate greenfield landing pages by visual taste. Enterprise buyers of frontier models care about something harder: strict adherence to proprietary React component libraries, semantic tokens, and legal accessibility rules.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Silent Contract Breakage</h3>
+                        <p>Models invent custom wrapper divs, misuse component variants, or hardcode hex colors and spacing. TypeScript compiles cleanly and screenshots look plausible, yet PRs fail design-system review.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Accessibility &amp; Legal Drift</h3>
+                        <p>Low-contrast badges, broken heading hierarchies, and undersized touch targets violate WCAG 2.2 AA, EU EAA, and US ADA—invisible to code linters and inconsistently caught by VLM judges.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Reward Hacking in RL</h3>
+                        <p>Probabilistic LLM/VLM judges can be gamed by surface styling tricks. Deterministic graph verification against a formal design-system grammar eliminates judge noise and reward hacking.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Zero-Token Throughput</h3>
+                        <p>Running thousands of RL rollouts through cloud VLM judges destroys unit economics. Françoise verifies UI trees in milliseconds with zero external LLM calls.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row">
+            <div class="col-label">
+                Comparison
+                <span class="mono-tag">UI Grading Methods</span>
+            </div>
+            <div>
+                <h2>Deterministic verification vs. current UI eval methods</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Component Contracts &amp; Tokens</th>
+                            <th>WCAG / EAA / ADA</th>
+                            <th>Reward-Hacking Resistance</th>
+                            <th>Cost &amp; Speed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Human blind voting</td>
+                            <td>Misses code &amp; token drift</td>
+                            <td>Inconsistent</td>
+                            <td>Medium</td>
+                            <td>Slow &amp; expensive</td>
+                        </tr>
+                        <tr>
+                            <td>LLM / VLM-as-a-judge</td>
+                            <td>Hallucinates on complex libs</td>
+                            <td>Probabilistic</td>
+                            <td>Low (gameable)</td>
+                            <td>High token cost</td>
+                        </tr>
+                        <tr>
+                            <td><span class="mono">tsc</span> + ESLint</td>
+                            <td>Checks syntax, not UI structure</td>
+                            <td>Static rules only</td>
+                            <td>High (narrow scope)</td>
+                            <td>Fast</td>
+                        </tr>
+                        <tr class="winner">
+                            <td>Françoise UI Verifier</td>
+                            <td>100% deterministic grammar check</td>
+                            <td>Rendered &amp; structural WCAG</td>
+                            <td>High (zero-LLM math)</td>
+                            <td>Milliseconds · 0 tokens</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="row">
+            <div class="col-label">
+                Deployment
+                <span class="mono-tag">Sandboxes &amp; Labs</span>
+            </div>
+            <div>
+                <h2>Built for Environment Labs, Data Vendors &amp; Frontier Labs</h2>
+                <p class="lead">Françoise does not compete on annotator networks or task authoring. We supply the deterministic verification engine underneath your benchmark or RL harness.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Environment &amp; Sandbox Harnesses</h3>
+                        <p>Plug into isolated container runtimes (Daytona, E2B, Docker) as a deterministic UI verifier alongside existing code and terminal test suites.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Enterprise Design System Tracks</h3>
+                        <p>Launch private or public Enterprise Design System benchmarks in weeks—already calibrated across 37 design systems (30 proprietary enterprise + 7 public standards) with ~20-minute automated onboarding.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row">
+            <div class="col-label">FAQ</div>
+            <div>
+                <h2>Common questions</h2>
+                <div class="faq-item">
+                    <h3>Does the verifier call any cloud LLM?</h3>
+                    <p>No. Verification runs deterministically using our Universal Interface Representation (UI IR) and constraint-driven graph matching—zero runtime tokens and zero external model calls.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can it verify private enterprise React libraries?</h3>
+                    <p>Yes. Automated ingestion maps a target React/Storybook library in ~20 minutes. Processing happens in volatile memory with zero storage of proprietary mockups or code.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Where can I see the engine in action?</h3>
+                    <p>Watch the live side-by-side MCP compilation demo on <a href="/" class="text-link">francoise.design</a> or inspect the <a href="/demo/" class="text-link">74x token reduction benchmark</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div>© 2026 Françoise Design, Inc.</div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/vs/storybook-mcp/">vs. Storybook MCP</a>
+                <a href="/demo/">Benchmark</a>
+                <a href="/security">Security</a>
+                <a href="mailto:ceo@francoise.design">ceo@francoise.design</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

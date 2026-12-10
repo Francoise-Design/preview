@@ -39,6 +39,8 @@ Françoise provides a drop-in **deterministic UI verifier** for environment labs
 
 ## Official Links
 - Home & Live Demo: https://francoise.design/
+- Deterministic UI Verifier (AI Evals & RL): https://francoise.design/ui-verifier/
+- Françoise MCP vs. Storybook MCP: https://francoise.design/vs/storybook-mcp/
 - Benchmark: https://francoise.design/demo/
 - MCP Setup: https://francoise.design/mcp/
 - Security: https://francoise.design/security

@@ -5,6 +5,8 @@ User-agent: *
 Allow: /
 Allow: /mcp/
 Allow: /demo/
+Allow: /ui-verifier/
+Allow: /vs/storybook-mcp/
 Allow: /security
 Allow: /terms
 Allow: /privacy-policy

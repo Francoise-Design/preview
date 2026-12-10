@@ -16,6 +16,8 @@
 
 ## Links & Technical Resources
 - [Main Site & Live MCP Demo](https://francoise.design/)
+- [Deterministic UI Verifier for AI Evals & RL Environments](https://francoise.design/ui-verifier/)
+- [Françoise MCP vs. Storybook MCP vs. Bare Agents](https://francoise.design/vs/storybook-mcp/)
 - [Benchmark (74x vs. Bare Agent / 28x vs. Storybook MCP)](https://francoise.design/demo/)
 - [MCP Setup](https://francoise.design/mcp/)
 - [Full Technical Context](https://francoise.design/llms-full.txt)

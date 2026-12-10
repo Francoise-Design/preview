@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Françoise MCP vs. Storybook MCP vs. Bare Coding Agents | 74x Token Reduction</title>
+    <meta name="description" content="Technical comparison of Françoise LLM-free Deterministic UI Compiler MCP vs. Storybook MCP vs. bare coding agents (Cursor, Claude Code, Cline). 74x lower token spend vs. bare agents and 28x vs. Storybook MCP.">
+    <link rel="canonical" href="https://francoise.design/vs/storybook-mcp/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://francoise.design/vs/storybook-mcp/">
+    <meta property="og:site_name" content="Françoise">
+    <meta property="og:title" content="Françoise MCP vs. Storybook MCP vs. Bare Coding Agents">
+    <meta property="og:description" content="Why context-injection tools like Storybook MCP hit a ~3x token ceiling, and how an LLM-free deterministic UI compiler cuts coding agent UI token spend 74x (28x vs. Storybook MCP).">
+    <meta property="og:image" content="https://francoise.design/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Françoise MCP vs. Storybook MCP — 28x–74x Fewer Tokens for Agentic UI">
+    <meta name="twitter:description" content="Deterministic UI compilation replaces probabilistic LLM retry loops. 63k tokens vs. 28x more on Storybook MCP and 74x more on bare coding agents.">
+    <meta name="twitter:image" content="https://francoise.design/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "headline": "Françoise MCP vs. Storybook MCP vs. Bare Coding Agents",
+          "url": "https://francoise.design/vs/storybook-mcp/",
+          "description": "Production benchmark and architectural comparison showing why context-injection MCP servers hit a ~3x ceiling while Françoise's LLM-free deterministic UI compiler delivers 74x token reduction vs. bare agents and 28x vs. Storybook MCP.",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Françoise",
+            "url": "https://francoise.design/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why does Storybook MCP still burn high token volumes on enterprise design systems?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Storybook MCP performs context injection: it passes component documentation into the prompt (~2.6x–3x savings over raw agents), but still relies on the probabilistic LLM to assemble JSX, pick props, and debug layout/contrast failures across multiple retry loops."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does Françoise MCP achieve a 28x token reduction over Storybook MCP and 74x over bare agents?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Françoise removes UI component assembly from the LLM entirely. The coding agent outputs concise structural intent, and the LLM-free Françoise MCP server deterministically compiles it into exact repository components, props, custom icons, and design tokens on the first pass."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --surface: #F5F5F3;
+            --ink: #0F0F0E;
+            --text: #292825;
+            --muted: #6B6860;
+            --rule: #E6E6E1;
+            --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; }
+        .page { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+        header {
+            padding: 28px 0 24px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 24px;
+            border-bottom: 1px solid var(--rule);
+        }
+        .logo { font-size: 20px; font-weight: 600; letter-spacing: -0.035em; text-decoration: none; }
+        .nav { display: flex; align-items: baseline; gap: 24px; font-size: 14px; }
+        .nav a { text-decoration: none; color: var(--muted); }
+        .nav a:hover { color: var(--ink); }
+        .row {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 40px;
+            padding: 52px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+        .col-label { font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 6px; line-height: 1.4; }
+        .col-label .mono-tag { display: block; font-family: var(--mono); font-size: 11px; margin-top: 4px; }
+        h1 { font-size: clamp(32px, 4.4vw, 50px); font-weight: 600; line-height: 1.06; letter-spacing: -0.04em; max-width: 740px; margin-bottom: 18px; }
+        h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px; }
+        h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
+        .lead { font-size: 16px; color: var(--text); max-width: 650px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+        .card { background: var(--surface); padding: 20px; }
+        .card p { font-size: 14px; color: var(--text); }
+        table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14px; }
+        th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+        th { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+        tr.winner td { background: var(--surface); font-weight: 500; }
+        .mono { font-family: var(--mono); font-size: 13px; }
+        .actions { display: flex; align-items: center; gap: 20px; margin-top: 24px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-block;
+            background: var(--ink);
+            color: var(--bg);
+            text-decoration: none;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .text-link { font-size: 14px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+        footer {
+            padding: 28px 0 44px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+        .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { text-decoration: none; color: var(--muted); }
+        .footer-links a:hover { color: var(--ink); }
+        @media (max-width: 760px) {
+            .row { grid-template-columns: 1fr; gap: 16px; padding: 36px 0; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <a href="/" class="logo">Françoise</a>
+            <nav class="nav">
+                <a href="/">Overview</a>
+                <a href="/demo/">Benchmark</a>
+                <a href="/ui-verifier/">UI Verifier</a>
+                <a href="/mcp/">MCP Setup</a>
+            </nav>
+        </header>
+
+        <section class="row">
+            <div class="col-label">
+                Comparison
+                <span class="mono-tag">Cline + Tailwind/shadcn</span>
+            </div>
+            <div>
+                <h1>Françoise MCP vs. Storybook MCP vs. Bare Coding Agents</h1>
+                <p class="lead">Context-injection tools like Storybook MCP trim prompt docs (~2.6x–3x savings) while still leaving a probabilistic LLM to guess JSX and debug prop mismatches in retry loops. Françoise removes UI assembly from the LLM altogether—compiling deterministically for <strong>74x lower token cost than bare agents</strong> and <strong>28x lower than Storybook MCP</strong>.</p>
+                <div class="actions">
+                    <a href="/mcp/" class="btn-primary">Connect your design system</a>
+                    <a href="/demo/" class="text-link">View full benchmark</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="row">
+            <div class="col-label">
+                Head-to-Head
+                <span class="mono-tag">Production Screen</span>
+            </div>
+            <div>
+                <h2>Side-by-side benchmark results</h2>
+                <p class="lead">Measured building the same production interface from scratch with Cline against a real component library.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Setup</th>
+                            <th>Token Spend</th>
+                            <th>Runtime Architecture</th>
+                            <th>Design-System Compliance</th>
+                            <th>Noisy / Detached Inputs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bare Coding Agent</td>
+                            <td class="mono">74x more tokens</td>
+                            <td>Probabilistic LLM + retry loops</td>
+                            <td>Invents custom wrappers, breaks tokens</td>
+                            <td>High hallucination rate</td>
+                        </tr>
+                        <tr>
+                            <td>Agent + Storybook MCP</td>
+                            <td class="mono">28x more tokens</td>
+                            <td>Doc/context injection + LLM assembly</td>
+                            <td>Reads manifests, still patches prop &amp; contrast errors</td>
+                            <td>Requires clean specs</td>
+                        </tr>
+                        <tr class="winner">
+                            <td>Agent + Françoise MCP</td>
+                            <td class="mono">63k tokens (1x)</td>
+                            <td>LLM-free deterministic UI compiler</td>
+                            <td>100% exact repo components, props, icons &amp; WCAG on first pass</td>
+                            <td>Noise-tolerant (calibrated on 37 design systems)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="row">
+            <div class="col-label">
+                Architecture
+                <span class="mono-tag">Why 28x–74x</span>
+            </div>
+            <div>
+                <h2>Why context injection hits a 3x ceiling</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Context Injection (Storybook MCP, RAG)</h3>
+                        <p>Injects component docs and prop tables into the LLM context window. Even with cleaner docs, the probabilistic model must still hold the entire component tree in context, emit every prop by hand, and loop on visual and TypeScript fixes.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Deterministic Compilation (Françoise MCP)</h3>
+                        <p>The coding agent focuses purely on product intent and logic. Françoise's zero-LLM compiler maps that intent—or raw Figma frames, screenshots, and sketches—directly onto the formal grammar of your production library in milliseconds.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row">
+            <div class="col-label">Get Started</div>
+            <div>
+                <h2>Try Françoise MCP on your React &amp; Storybook repo</h2>
+                <p class="lead">Automated design-system ingestion takes ~20 minutes. Works with Cursor, Claude Code, Cline, and internal enterprise agent fleets—with zero-retention processing and zero model training on your code or mockups.</p>
+                <div class="actions">
+                    <a href="/mcp/" class="btn-primary">Setup Françoise MCP</a>
+                    <a href="https://meet.francoise.design" target="_blank" rel="noopener noreferrer" class="text-link">Book setup call</a>
+                    <a href="/ui-verifier/" class="text-link">Looking for an AI eval UI verifier?</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div>© 2026 Françoise Design, Inc.</div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/ui-verifier/">UI Verifier</a>
+                <a href="/demo/">Benchmark</a>
+                <a href="/security">Security</a>
+                <a href="mailto:contact@francoise.design">contact@francoise.design</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
